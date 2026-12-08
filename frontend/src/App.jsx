@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -50,6 +50,24 @@ async function readJson(response) {
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [navigationTarget, setNavigationTarget] = useState(null);
+
+  function navigate(page, section = null) {
+    setCurrentPage(page);
+    setMobileMenuOpen(false);
+    setNavigationTarget({ section });
+  }
+
+  useEffect(() => {
+    if (!navigationTarget) return;
+    if (navigationTarget.section) {
+      document.getElementById(navigationTarget.section)?.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    setNavigationTarget(null);
+  }, [currentPage, navigationTarget]);
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem("datapilot-theme") || "light";
@@ -779,7 +797,7 @@ function App() {
   return (
     <div className={`app ${theme === "dark" ? "theme-dark" : ""}`} data-theme={theme}>
       <header className="site-header">
-        <button type="button" className="brand-lockup" onClick={() => setCurrentPage("home")} aria-label="DataPilot AI home">
+        <button type="button" className="brand-lockup" onClick={() => navigate("home")} aria-label="DataPilot AI home">
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 48 48" role="img">
               <defs>
@@ -803,11 +821,11 @@ function App() {
             <small>Make data work for you</small>
           </span>
         </button>
-        <nav className="site-nav" aria-label="Main navigation">
-          <button type="button" className={currentPage === "home" ? "active" : ""} onClick={() => setCurrentPage("home")}>Home</button>
-          <a href="#platform-features" onClick={() => setCurrentPage("home")}>Features</a>
-          <button type="button" className={currentPage === "workspace" ? "active" : ""} onClick={() => setCurrentPage("workspace")}>Workspace</button>
-          <a href="#about-datapilot" onClick={() => setCurrentPage("home")}>About</a>
+        <nav id="main-navigation" className={`site-nav ${mobileMenuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+          <button type="button" className={currentPage === "home" ? "active" : ""} onClick={() => navigate("home")}>Home</button>
+          <a href="#platform-features" onClick={(event) => { event.preventDefault(); navigate("home", "platform-features"); }}>Features</a>
+          <button type="button" className={currentPage === "workspace" ? "active" : ""} onClick={() => navigate("workspace")}>Workspace</button>
+          <a href="#about-datapilot" onClick={(event) => { event.preventDefault(); navigate("home", "about-datapilot"); }}>About</a>
         </nav>
         <div className="header-actions">
           <button
@@ -821,8 +839,11 @@ function App() {
             <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
             <span className="theme-toggle-label">{theme === "light" ? "Dark" : "Light"}</span>
           </button>
-          <button type="button" className="header-cta" onClick={() => setCurrentPage("workspace")}>
+          <button type="button" className="header-cta" onClick={() => navigate("workspace")}>
             Open workspace <span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" className="mobile-menu-toggle" aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenuOpen} aria-controls="main-navigation" onClick={() => setMobileMenuOpen((open) => !open)}>
+            <span aria-hidden="true">{mobileMenuOpen ? "✕" : "☰"}</span>
           </button>
         </div>
       </header>
@@ -838,7 +859,7 @@ function App() {
                 DataPilot AI brings your data workflow together in one simple workspace.
               </p>
               <div className="hero-actions">
-                <button type="button" className="hero-primary" onClick={() => setCurrentPage("workspace")}>Get started <span>→</span></button>
+                <button type="button" className="hero-primary" onClick={() => navigate("workspace")}>Get started <span>→</span></button>
                 <a href="#platform-features" className="hero-secondary">Explore features <span>↓</span></a>
               </div>
               <div className="hero-proof">
@@ -893,23 +914,27 @@ function App() {
           </section>
 
           <section className="landing-workflow" id="about-datapilot">
-            <div><div className="eyebrow">A CLEARER WAY TO WORK</div><h2>Less time wrestling with spreadsheets. More time finding answers.</h2><p>DataPilot AI combines familiar spreadsheet operations with AI assistance and visual analysis, so you can move from raw files to useful understanding without switching between multiple tools.</p><button type="button" className="hero-primary" onClick={() => setCurrentPage("workspace")}>Try the workspace <span>→</span></button></div>
+            <div><div className="eyebrow">A CLEARER WAY TO WORK</div><h2>Less time wrestling with spreadsheets. More time finding answers.</h2><p>DataPilot AI combines familiar spreadsheet operations with AI assistance and visual analysis, so you can move from raw files to useful understanding without switching between multiple tools.</p><button type="button" className="hero-primary" onClick={() => navigate("workspace")}>Try the workspace <span>→</span></button></div>
             <div className="workflow-steps"><div><b>01</b><span><strong>Upload your file</strong><small>Start with a CSV or Excel dataset.</small></span></div><div><b>02</b><span><strong>Explore and prepare</strong><small>Edit, sort, filter and clean your data.</small></span></div><div><b>03</b><span><strong>Ask and visualise</strong><small>Use AI chat, insights and interactive charts.</small></span></div></div>
           </section>
 
           <section className="landing-bottom-cta">
             <div><div className="eyebrow">READY WHEN YOU ARE</div><h2>Your next insight starts with a dataset.</h2><p>Open the workspace and start exploring your data.</p></div>
-            <button type="button" className="hero-primary" onClick={() => setCurrentPage("workspace")}>Open DataPilot AI <span>→</span></button>
+            <button type="button" className="hero-primary" onClick={() => navigate("workspace")}>Open DataPilot AI <span>→</span></button>
           </section>
         </main>
       ) : (
       <>
       <div className="workspace-page-heading">
         <div><div className="eyebrow">DATAPILOT AI WORKSPACE</div><h1>Your data, ready to explore.</h1><p>Upload a dataset or continue working with your current analysis.</p></div>
-        <button type="button" className="workspace-back-link" onClick={() => setCurrentPage("home")}>← Back to home</button>
+        <button type="button" className="workspace-back-link" onClick={() => navigate("home")}>← Back to home</button>
       </div>
+      <nav className="mobile-workspace-nav" aria-label="Workspace shortcuts">
+        <a href="#data-workspace">▦ Data workspace</a>
+        <a href="#ai-workspace">✦ AI assistant</a>
+      </nav>
       <main className="workspace">
-        <section className="spreadsheet-panel">
+        <section className="spreadsheet-panel" id="data-workspace">
           <div className="panel-heading">
             <h2>Data Workspace</h2>
             <p>Upload a dataset to explore and analyse all its rows.</p>
@@ -1042,7 +1067,7 @@ function App() {
               </div>
 
               {isLoadingPage ? <p>Loading rows...</p> : (
-                <div className="table-container">
+                <div className="table-container" tabIndex={0} role="region" aria-label="Scrollable spreadsheet">
                   {dataset.column_names.length > 0 ? (
                     <table className="data-table spreadsheet-grid" onMouseUp={() => { isSelectingRange.current = false; }}>
                       <thead>
@@ -1131,6 +1156,7 @@ function App() {
                   <button type="button" disabled={currentDataPage >= totalPages || isLoadingPage} onClick={() => loadPage(dataset.dataset_id, pageOffset + PAGE_SIZE)}>Next →</button>
                 </div>
               </div>
+              <p className="preview-note mobile-table-tip">Swipe sideways to see more columns. Tap a cell to edit it.</p>
               <p className="preview-note">Tip: edit a cell, then click or tab away. Your edit is saved before other spreadsheet operations run.</p>
                 </section>
               )}
@@ -1306,7 +1332,7 @@ function App() {
           )}
         </section>
 
-        <aside className="chat-panel">
+        <aside className="chat-panel" id="ai-workspace">
           <div className="ai-panel-heading">
             <div>
               <h2><span className="ai-sparkle">✦</span> AI Business Analyst</h2>
