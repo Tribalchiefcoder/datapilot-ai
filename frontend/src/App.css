@@ -2375,3 +2375,114 @@ html, body, #root {
 .theme-dark .table-container {
   scrollbar-color: #596783 #171e33;
 }
+
+
+/* Responsive upgrade — final layout rules, after all theme overrides. */
+.mobile-menu-toggle, .mobile-workspace-nav, .mobile-table-tip { display: none; }
+.site-header, .landing-page, .workspace, .workspace-page-heading, .site-footer { min-width: 0; }
+.spreadsheet-panel, .chat-panel, .dataset-preview, .tab-content,
+.table-container, .workspace-tabs, .chart-container, .ai-message-list,
+.ai-message-content, .spreadsheet-control-group { min-width: 0; max-width: 100%; }
+.ai-message-content { overflow-wrap: anywhere; }
+.ai-message-content table { display: block; max-width: 100%; overflow-x: auto; }
+.ai-message-content img { max-width: 100%; height: auto; }
+.ai-message-content pre { white-space: pre; }
+.footer-status { min-width: 0; overflow-wrap: anywhere; }
+#platform-features, #about-datapilot, #data-workspace, #ai-workspace { scroll-margin-top: 110px; }
+
+@media (max-width: 900px) {
+  .site-header { min-height: 68px; padding: 10px 16px; gap: 10px; }
+  .site-header .brand-lockup { min-width: 0; gap: 8px; }
+  .brand-copy strong { font-size: 17px; white-space: nowrap; }
+  .brand-mark { flex: 0 0 38px; width: 38px; height: 38px; }
+  .brand-mark svg { width: 30px; height: 30px; }
+  .header-actions { gap: 8px; }
+  .header-actions .header-cta { display: none; }
+  .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border: 1px solid var(--dp-border); border-radius: 10px;
+    background: var(--dp-surface); color: var(--dp-text); font-size: 22px; cursor: pointer; }
+  .theme-toggle { min-width: 44px; min-height: 44px; }
+  .site-header .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 16px 16px;
+    max-height: calc(100dvh - 70px); overflow-y: auto; background: var(--dp-surface);
+    border-bottom: 1px solid var(--dp-border); box-shadow: var(--dp-shadow); }
+  .site-header .site-nav.is-open { display: flex; }
+  .site-header .site-nav a, .site-header .site-nav button { display: flex; align-items: center;
+    min-height: 44px; padding: 10px 12px; font-size: 15px; text-align: left; border-radius: 8px; }
+  .site-header .site-nav .active { background: var(--dp-primary-soft); }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .chat-panel { position: static; max-height: none; overflow: visible; width: 100%; }
+  .mobile-workspace-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px; padding: 8px 14px 0; }
+  .mobile-workspace-nav a { display: flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 8px; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--dp-border); border-radius: 9px; background: var(--dp-surface); color: var(--dp-text); }
+  .landing-hero { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+  .hero-copy, .hero-visual, .mock-window, .landing-workflow > div, .feature-card { min-width: 0; }
+  .landing-trust > div { flex-wrap: wrap; }
+  #platform-features, #about-datapilot, #data-workspace, #ai-workspace { scroll-margin-top: 85px; }
+}
+
+@media (max-width: 600px) {
+  .site-header { padding: 8px 12px; }
+  .brand-copy small, .theme-toggle-label { display: none; }
+  .landing-hero { padding: 28px 16px 36px; gap: 20px; }
+  .hero-copy h1 { font-size: clamp(32px, 10vw, 46px); letter-spacing: -1.6px; overflow-wrap: anywhere; }
+  .eyebrow { font-size: 10px; padding: 8px 10px; white-space: normal; }
+  .hero-description { font-size: 15px; line-height: 1.65; }
+  .hero-primary { min-height: 48px; padding: 12px 18px; max-width: 100%; }
+  .mock-window { padding: 0 9px 12px; }
+  .mock-chart span { max-height: 100%; min-width: 0; }
+  .mock-window-bar b { margin-left: 4px; }
+  .mock-window-bar small { font-size: 7px; }
+  .mock-kpis > div { min-width: 0; }
+  .mock-table > div { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr); }
+  .mock-table > div > * { min-width: 0; overflow-wrap: anywhere; }
+  .floating-insight { right: 0; max-width: 100%; }
+  .feature-grid, .landing-workflow, .cleaning-grid { grid-template-columns: minmax(0,1fr); }
+  .feature-card p, .landing-workflow p, .section-heading p { font-size: 14px; }
+  .landing-bottom-cta { margin: 24px 12px; padding: 22px 16px; }
+  .workspace { padding: 10px 8px 18px; }
+  .spreadsheet-panel, .chat-panel { padding: 12px; }
+  .workspace-page-heading { padding: 20px 14px 8px; }
+  .workspace-page-heading h1 { font-size: 24px; }
+  .panel-heading p, .preview-note, .selected-file, .upload-message { font-size: 12px; }
+  .dataset-file-label { overflow-wrap: anywhere; }
+  .dataset-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dataset-preview .summary-card:first-child { grid-column: 1 / -1; }
+  .workspace-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; overflow: visible; }
+  .workspace-tab { min-width: 0; min-height: 44px; font-size: 13px; padding: 8px; }
+  .spreadsheet-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; }
+  .spreadsheet-actions button:last-child { grid-column: 1 / -1; }
+  .spreadsheet-actions button, .spreadsheet-control-group button,
+  .spreadsheet-pagination button, .chart-controls button, .cleaning-card button,
+  .upload-section button, .ai-question-form button, .suggested-questions button,
+  .footer button, .workspace-back-link, .text-button { min-height: 44px; font-size: 13px; }
+  .upload-section button, .cleaning-card button, .chart-controls button { width: 100%; }
+  .spreadsheet-view-controls, .spreadsheet-control-group { flex-direction: column; align-items: stretch; width: 100%; }
+  .spreadsheet-control-group select, .spreadsheet-control-group input,
+  .chart-controls select, .model-tier-control select, .ai-question-form input,
+  .formula-bar input, .upload-section input[type="file"] { min-height: 44px; max-width: 100%; font-size: 16px; }
+  .spreadsheet-control-group select, .spreadsheet-control-group input { width: 100%; min-width: 0; height: auto; }
+  .formula-bar input { height: 44px; }
+  .cell-reference { flex-shrink: 0; }
+  .table-container, .tab-content .table-container { max-width: 100%; max-height: min(420px,60vh); overflow: auto; }
+  .spreadsheet-grid .spreadsheet-cell { height: 44px; font-size: 16px; }
+  .spreadsheet-grid td, .spreadsheet-grid .row-number-cell { height: 44px; }
+  .mobile-table-tip { display: block; }
+  .spreadsheet-pagination > div { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .chart-container { height: 300px !important; padding: 8px; }
+  .chart-controls label { min-width: 0; width: 100%; }
+  .chart-controls select { width: 100%; }
+  .ai-message-content, .ai-message p { font-size: 14px; }
+  .ai-message-content code { font-size: 12px; }
+  .ai-message-list { max-height: min(440px,60vh); overflow: auto; }
+  .ai-question-form input { width: 0; flex: 1 1 0; }
+  .ai-question-form button { flex-shrink: 0; }
+  .model-tier-control select { width: 100%; }
+  .footer-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+}
+@media (pointer: coarse) {
+  /* Existing resizing is mouse-only; avoid stealing touch scrolling. */
+  .column-resize-handle { display: none; }
+}
